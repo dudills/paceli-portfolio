@@ -1,6 +1,6 @@
 import { useEffect, useState, createContext, useContext, type ReactNode } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowRight, MapPin, Mail, ExternalLink, Plus, Minus, Database, Cloud, ChartNoAxesCombined, Workflow, Users, Sparkles } from 'lucide-react';
-import { bi, experiences, skillGroups, toolMeta, interests, projectBrands, mediaPartners, type Lang, type Text } from './content';
+import { bi, experiences, skillGroups, toolMeta, interests, projectBrands, mediaPartners, brandLogos, type Lang, type Text } from './content';
 
 const Language = createContext<Lang>('pt');
 const words = {
@@ -103,16 +103,14 @@ export default function App() {
 
    <main id="main">
     <section id="overview" className="overview" aria-labelledby="overview-title">
-     <div className="intro-heading"><h2 id="overview-title">{t(bi('Entre dados e decisões.','Between data and decisions.'))}</h2><span className="intro-mark" aria-hidden="true"><Workflow size={34} strokeWidth={1.4}/></span></div>
-     <p className="intro-lead">{t(bi('Transformo dados em decisões que conectam produto, marketing e negócio.','I turn data into decisions that connect product, marketing and business.'))}</p>
-     <p className="intro-copy">{t(bi('Da primeira query à conversa com o time de produto, meu trabalho é encontrar o que os números estão dizendo, e o que podemos fazer a partir disso.','From the first query to a conversation with the product team, my work is about finding what the numbers are saying, and what we can do with that.'))}</p>
+     <div className="intro-heading"><h2 id="overview-title">{t(bi('Transformo dados em decisões que conectam produto, marketing e negócio.','I turn data into decisions that connect product, marketing and business.'))}</h2><span className="intro-mark" aria-hidden="true"><Workflow size={34} strokeWidth={1.4}/></span></div>
      <div className="intro-tools"><Tool name="SQL"/><Tool name="Python"/><Tool name="GA4"/><Tool name="Power BI"/></div>
      <div className="career-facts" aria-label={t(bi('Trajetória em números','Career at a glance'))}>
       <div><strong>2013</strong><span>{t(bi('início da trajetória','career beginnings'))}</span></div>
       <div><strong>{experiences.length}</strong><span>{t(bi('empresas','companies'))}</span></div>
       <div><strong>{experiences.reduce((total, experience) => total + experience.roles.length, 0)}</strong><span>{t(bi('posições na trajetória','career positions'))}</span></div>
      </div>
-     <div className="brand-context"><p>{t(bi('Experiência em projetos para marcas como','Experience on projects for brands including'))}</p><div className="brand-clients">{projectBrands.map(brand=><span key={brand}>{brand}</span>)}</div><p className="partners-label">{t(bi('Parcerias de mídia','Media partnerships'))}</p><div className="brand-partners">{mediaPartners.map(brand=><span key={brand}>{brand}</span>)}</div></div>
+     <div className="brand-context"><p>{t(bi('Experiência em projetos para marcas como','Experience on projects for brands including'))}</p><div className="brand-clients">{projectBrands.map(brand=><img key={brand} src={`${import.meta.env.BASE_URL}brands/${brandLogos[brand]}`} alt={brand} title={brand} width="80" height="20" loading="lazy" />)}</div><p className="partners-label">{t(bi('Parcerias de mídia','Media partnerships'))}</p><div className="brand-partners">{mediaPartners.map(brand=><img key={brand} src={`${import.meta.env.BASE_URL}brands/${brandLogos[brand]}`} alt={brand} title={brand} width="80" height="20" loading="lazy" />)}</div></div>
      <a className="explore-link" href="#experience">{t(bi('Explore minha trajetória','Explore my experience'))}<ArrowDown size={16} aria-hidden="true"/></a>
     </section>
 
@@ -156,7 +154,7 @@ export default function App() {
 
     <section id="about" aria-labelledby="about-title">
      <div className="section-heading"><h2 id="about-title">{t(bi('O analista. E a pessoa.','The analyst. And the person.'))}</h2></div>
-     <div className="about-copy"><p>{t(bi('Sou um profissional de Analytics com um pé em tecnologia e outro em negócio. Já passei por desenvolvimento de relatórios, mídia digital, performance e estratégia de dados — experiências que me ajudam a enxergar além de uma única área.','I am an Analytics professional with one foot in technology and the other in business. My background spans reporting, digital media, performance and data strategy — experiences that help me see beyond any one discipline.'))}</p><p>{t(bi('Gosto de explorar, fazer perguntas e traduzir complexidade em clareza. É esse lado curioso, o meu “Nerdão dos Dados”, que também me acompanha fora do trabalho.','I like exploring, asking questions and turning complexity into clarity. That curious side — my inner “Data Nerd” — follows me outside work, too.'))}</p></div>
+     <div className="about-copy"><p>{t(bi('Sou um profissional de dados, completo em tecnologia e negócio. Já passei por desenvolvimento de relatórios, mídia digital, performance e estratégia de dados. Essa experiência me ajuda a enxergar além de uma única área, conectando o time como um todo.','I am a data professional with expertise in technology and business. My background spans reporting, digital media, performance and data strategy. This experience helps me see beyond any one discipline, connecting the team as a whole.'))}</p><p>{t(bi('Gosto de explorar, fazer perguntas e traduzir complexidade em clareza. Esse é meu lado curioso, meu lado nerd dos dados, que também me acompanha fora do trabalho.','I like exploring, asking questions and turning complexity into clarity. This is my curious side, my data nerd side, which also follows me outside work.'))}</p></div>
      <div className="about-facts">
       <div className="education"><h3>{t(bi('Formação','Education'))}</h3><div><strong>{t(bi('Análise e Desenvolvimento de Sistemas','Systems Analysis and Development'))}</strong><span>Fatec Rio Preto · 2012–2014</span></div><div><strong>{t(bi('Técnico em Desenvolvimento de Sistemas','Technical Program in Systems Development'))}</strong><span>Etec Philadelpho Gouvêa Netto · 2010–2012</span></div></div>
       <div className="languages"><h3>{t(bi('Idiomas','Languages'))}</h3><dl><div><dt>{t(bi('Português','Portuguese'))}</dt><dd>{t(bi('Nativo','Native'))}</dd></div><div><dt>{t(bi('Inglês','English'))}</dt><dd>{t(bi('Avançado','Advanced'))}</dd></div><div><dt>{t(bi('Espanhol','Spanish'))}</dt><dd>{t(bi('Básico','Basic'))}</dd></div></dl></div>

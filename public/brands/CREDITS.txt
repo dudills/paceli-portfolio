@@ -1,0 +1,30 @@
+Brand assets used only to identify the projects and media partners mentioned in this portfolio.
+Trademarks and artwork remain the property of their respective owners.
+No endorsement or current partnership is implied.
+
+itau.svg - https://www.itau.com.br/media/dam/m/4ee2c952e1fa91a2/original/Novo_itau.svg (mirror: https://raw.githubusercontent.com/rzmt/logos-bancos-br/main/logos/svg/60701190.svg)
+santander.svg - https://www.santander.com/content/dam/santander-com/images/logo/santander-logo-negative.svg
+renner.webp - https://simpleads.com.br/images/logos/clients/logo_renner.webp
+smiles.svg - https://iconape.com/download/360010/svg/
+paris-filmes.png - https://www.parisfilmes.com.br/wp-content/themes/on-paris-filmes/images/logo-novo-PARIS.png
+globo.svg - https://s3.glbimg.com/v1/AUTH_fd78dc4be9404a2e92b908ade306e9e6/prod/footer_svgs/globocom-footer-logo.svg
+jovem-nerd.svg - https://jovemnerd.com.br/logo-jovemnerd-negative.svg
+simpleads.webp - https://simpleads.com.br/images/logos/logo-simpleads.webp
+omelete.svg - https://cdn.ome.lt/static/omelete25/img/omelete.svg
+uol.svg - https://conteudo.imguol.com.br/c/home/layout/vueland/icons/brand/uol.svg
+webedia.svg - https://br.webedia-group.com/wp-content/uploads/sites/13/2021/09/Webedia-Secondary-Logo-White.svg
+vale.svg - https://vale.com/pt
+gameloft.svg - https://www.gameloft.com/
+level-up.svg - https://br.leveluplatam.com/
+taboola.svg - https://www.taboola.com/
+vivo-ads.svg - https://vivoads.terra.com.br/
+samsung.svg - https://simpleicons.org/?q=samsung
+banco-carrefour.svg - https://simpleicons.org/?q=carrefour
+volvo.svg - https://simpleicons.org/?q=volvo
+unilever.svg - https://simpleicons.org/?q=unilever
+
+Samsung SVG viewBox fitted to its original artwork for legibility.
+Carrefour symbol identifies Banco Carrefour in the project list.
+Simple Icons assets: CC0-1.0. Other brand artwork retains its original rights.
+
+SVG viewports fitted to the original artwork with a small safety margin, preserving aspect ratios and shapes.

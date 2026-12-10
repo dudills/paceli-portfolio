@@ -4,7 +4,7 @@
  font-family:'Manrope Variable',sans-serif; font-synthesis:none; color-scheme:dark;
  --bg:#191e22; --surface:#20272c; --surface-hover:#252f34; --ink:#edf2f2;
  --muted:#a7b5ba; --subtle:#8e9fa7; --accent:#9bd8cc; --line:#35434a;
- --accent-dark:#1b3533; --warm:#dda377; --radius:12px; --measure:68ch;
+ --accent-dark:#1b3533; --warm:#dda377; --radius:12px; --measure:68ch; --brand-height:10px; --brand-max-width:40px; --brand-opacity:.72; --client-logo-height:14px; --client-logo-width:44px;
  color:var(--ink); background:var(--bg); font-weight:400; line-height:1.7;
  scroll-behavior:smooth; scroll-padding-top:40px;
 }
@@ -52,11 +52,10 @@ nav a[aria-current] .nav-line { width:41px; background:var(--accent); }
 .profile-contact>p { font-size:10px; color:var(--subtle); margin-top:17px; }
 main { min-width:0; padding-top:63px; }
 main>section { scroll-margin-top:35px; margin-bottom:102px; }
+.overview { margin-bottom:52px; }
 .intro-heading { display:flex; gap:25px; justify-content:space-between; align-items:flex-start; }
-.intro-heading h2 { font-size:54px; line-height:1.14; letter-spacing:-.04em; font-weight:600; max-width:11ch; }
+.intro-heading h2 { font-size:42px; line-height:1.2; letter-spacing:-.04em; font-weight:600; max-width:24ch; }
 .intro-mark { color:var(--accent); padding-top:8px; opacity:.9; }
-.intro-lead { font-size:19px; line-height:1.65; margin-top:28px; font-weight:500; max-width:40ch; }
-.intro-copy { font-size:14px; line-height:1.9; color:var(--muted); margin-top:15px; max-width:var(--measure); }
 .intro-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:23px; }
 .tool { display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border-radius:5px; background:#283b3c; color:#c0e3de; font-size:10px; font-weight:500; line-height:1.8; white-space:nowrap; }
 .tool img { object-fit:contain; flex-shrink:0; }
@@ -67,8 +66,8 @@ main>section { scroll-margin-top:35px; margin-bottom:102px; }
 .career-facts span { font-size:10px; color:var(--muted); }
 .brand-context { margin-top:22px; }
 .brand-context>p { font-size:10px; color:var(--subtle); }
-.brand-context>div { display:flex; flex-wrap:wrap; gap:10px 23px; margin-top:11px; }
-.brand-context span { font-weight:600; font-size:13px; color:var(--warm); }
+.brand-context>div { display:flex; align-items:center; flex-wrap:wrap; gap:18px 24px; margin-top:16px; }
+.brand-context img { display:block; width:auto; height:var(--brand-height); max-width:var(--brand-max-width); object-fit:contain; filter:brightness(0) invert(1); opacity:var(--brand-opacity); }
 .explore-link { display:flex; gap:10px; align-items:center; color:var(--accent); font-size:11px; font-weight:600; width:fit-content; margin-top:30px; }
 .explore-link:hover { text-decoration:underline; }
 .section-heading { margin-bottom:33px; }
@@ -142,7 +141,7 @@ footer a { display:flex; gap:5px; align-items:center; padding:7px 0; }
 }
 @media(max-width:1100px) {
  .site-layout { --profile-width:285px; --column-gap:55px; --page-gutter:35px; padding-inline:var(--page-gutter); }
- .intro-heading h2 { font-size:46px; }
+ .intro-heading h2 { font-size:38px; }
  .experience { grid-template-columns:80px minmax(0,1fr); gap:15px; }
  .skills-grid { column-gap:18px; }
 }
@@ -164,8 +163,7 @@ footer a { display:flex; gap:5px; align-items:center; padding:7px 0; }
  .profile-contact { display:flex; flex-wrap:wrap; gap:4px 24px; }
  main { padding-top:53px; }
  main>section { margin-bottom:75px; }
- .intro-heading h2 { max-width:16ch; font-size:48px; }
- .intro-lead { max-width:44ch; }
+ .intro-heading h2 { max-width:24ch; font-size:40px; }
 }
 @media(max-width:540px) {
  :root { scroll-padding-top:24px; }
@@ -183,15 +181,12 @@ footer a { display:flex; gap:5px; align-items:center; padding:7px 0; }
  .profile-contact { gap:0 22px; }
  .profile-contact>a { font-size:10px; }
  main { padding-top:43px; }
- .intro-heading h2 { font-size:41px; max-width:12ch; }
+ .intro-heading h2 { font-size:34px; max-width:24ch; }
  .intro-mark { display:none; }
- .intro-lead { font-size:17px; margin-top:22px; }
- .intro-copy { font-size:12px; }
  .career-facts { gap:12px; grid-template-columns:1.3fr .85fr 1.2fr; padding-block:19px; margin-top:29px; }
  .career-facts strong { font-size:24px; }
  .career-facts span { font-size:9px; }
  .brand-context>div { gap:8px 19px; }
- .brand-context span { font-size:12px; }
  .section-heading h2 { font-size:25px; }
  .section-heading p { font-size:12px; }
  .experience { grid-template-columns:1fr; gap:8px; padding-block:23px; }
@@ -229,8 +224,10 @@ footer a { display:flex; gap:5px; align-items:center; padding:7px 0; }
 .profile-identity .portrait { position:absolute; width:100%; height:100%; }
 .profile-intro { padding-right:0; }
 .brand-context .partners-label { margin-top:19px; }
-.brand-context .brand-partners { gap:7px 17px; margin-top:9px; }
-.brand-context .brand-partners span { color:var(--warm); font-size:11px; font-weight:500; }
+.brand-context .brand-partners { gap:16px 22px; margin-top:14px; }
+.brand-context img[alt="Itaú Unibanco"] { filter:grayscale(1) invert(1); }
+.brand-context .brand-clients img { width:var(--client-logo-width); height:var(--client-logo-height); max-width:var(--client-logo-width); }
+.brand-context .brand-partners img { height:var(--brand-height); max-width:var(--brand-max-width); }
 
 .site-layout::before { content:''; position:absolute; top:48px; bottom:32px; left:calc(var(--page-gutter) + var(--profile-width) + var(--column-gap) / 2); width:1px; background:var(--line); opacity:.65; pointer-events:none; }
 @media(min-width:1024px) {

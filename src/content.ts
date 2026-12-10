@@ -530,3 +530,26 @@ export const interests: Text[] = [
 ];
 export const projectBrands = ["Itaú Unibanco","Santander","Samsung","Banco Carrefour","Vale","Renner","Smiles","Volvo","Unilever","Paris Filmes"];
 export const mediaPartners = ["Gameloft","Globo.com","Jovem Nerd","Level Up","SimpleAds","Omelete","Taboola","UOL","Vivo Ads","Webedia"];
+
+export const brandLogos: Record<string, string> = {
+  "Itaú Unibanco": "itau.svg",
+  "Santander": "santander.svg",
+  "Samsung": "samsung.svg",
+  "Banco Carrefour": "banco-carrefour.svg",
+  "Vale": "vale.svg",
+  "Renner": "renner.webp",
+  "Smiles": "smiles.svg",
+  "Volvo": "volvo.svg",
+  "Unilever": "unilever.svg",
+  "Paris Filmes": "paris-filmes.png",
+  "Gameloft": "gameloft.svg",
+  "Globo.com": "globo.svg",
+  "Jovem Nerd": "jovem-nerd.svg",
+  "Level Up": "level-up.svg",
+  "SimpleAds": "simpleads.webp",
+  "Omelete": "omelete.svg",
+  "Taboola": "taboola.svg",
+  "UOL": "uol.svg",
+  "Vivo Ads": "vivo-ads.svg",
+  "Webedia": "webedia.svg"
+};

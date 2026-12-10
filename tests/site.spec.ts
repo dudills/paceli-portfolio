@@ -88,14 +88,27 @@ test('rotulos acessiveis incluem o texto visivel dos controles', async ({ page }
 
 test('apresenta todos os interesses e marcas documentadas', async ({ page }) => {
  await expect(page.locator('.interests > div > span')).toHaveCount(28);
- await expect(page.locator('.brand-clients span')).toHaveCount(10);
- await expect(page.locator('.brand-partners span')).toHaveCount(10);
+ await expect(page.locator('.brand-clients img')).toHaveCount(10);
+ await expect(page.locator('.brand-partners img')).toHaveCount(10);
  for (const name of ['Podcasts', 'RPG', 'Política', 'Física', 'Meditação', 'Redes sociais']) await expect(page.locator('.interests')).toContainText(name);
- for (const name of ['Santander','Banco Carrefour','Vale','Volvo','Unilever','Paris Filmes','Jovem Nerd','Webedia']) await expect(page.locator('.brand-context')).toContainText(name);
- await expect(page.locator('.intro-copy')).not.toContainText('—');
+ for (const name of ['Santander','Banco Carrefour','Vale','Volvo','Unilever','Paris Filmes','Jovem Nerd','Webedia']) await expect(page.locator('.brand-context').getByRole('img', { name, exact: true })).toBeVisible();
+ await expect(page.locator('.intro-copy')).toHaveCount(0);
+ await expect(page.locator('.intro-lead')).toHaveCount(0);
+ await expect(page.locator('#overview-title')).toHaveText('Transformo dados em decisões que conectam produto, marketing e negócio.');
+ await expect(page.locator('.about-copy')).not.toContainText('—');
+ await expect(page.locator('.about-copy')).toContainText('meu lado curioso, meu lado nerd dos dados');
+ await expect(page.locator('.about-copy')).not.toContainText('“');
  const portrait = await page.locator('.portrait').boundingBox();
  const name = await page.getByRole('heading', { name: 'Eduardo Paceli', exact: true }).boundingBox();
  expect(Math.abs(portrait!.width - name!.width)).toBeLessThan(2);
+ for (const logo of await page.locator('.brand-context img').all()) {
+  const box = await logo.boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(28);
+ }
+ await page.getByRole('button', { name: 'English' }).click();
+ await expect(page.locator('#overview-title')).toHaveText('I turn data into decisions that connect product, marketing and business.');
+ await expect(page.locator('.about-copy')).toContainText('my data nerd side');
+ await expect(page.locator('.about-copy')).not.toContainText('—');
 });
 
 
@@ -179,4 +192,10 @@ test('todas as ferramentas aparecem sem contador de itens ocultos', async ({ pag
  await expect(cadastra.locator('.tool-list')).toContainText('Meta Ads');
  await cadastra.getByRole('button').click();
  await expect(cadastra.locator('.tool-list .tool')).toHaveCount(5);
+});
+
+test('logo da Globo preserva a proporcao original sem cortes', async ({ page }) => {
+ const logo = page.getByRole('img', { name:'Globo.com', exact:true });
+ await logo.scrollIntoViewIfNeeded();
+ await expect.poll(() => logo.evaluate(img => (img as HTMLImageElement).naturalWidth / (img as HTMLImageElement).naturalHeight)).toBeGreaterThan(4);
 });
