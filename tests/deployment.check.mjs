@@ -14,7 +14,16 @@ for (const base of ['/', '/paceli-portfolio/']) {
   const output = await mkdtemp(join(tmpdir(), 'paceli-deploy-'));
   let server, browser;
   try {
-   await build({ base, build:{ outDir:output, emptyOutDir:true }, logLevel:'silent' });
+   await build({ ...(base === '/' ? {} : {base}), build:{ outDir:output, emptyOutDir:true }, logLevel:'silent' });
+   const html = await readFile(join(output,'index.html'),'utf8');
+   if (base === '/') assert.match(html, /src="\/assets\/[^"]+\.js"/);
+   assert.match(html, /rel="canonical" href="https:\/\/eduardo\.paceli\.net\/"/);
+   assert.match(html, /property="og:url" content="https:\/\/eduardo\.paceli\.net\/"/);
+   assert.match(html, /property="og:image" content="https:\/\/eduardo\.paceli\.net\/eduardo-paceli\.jpg"/);
+   assert.match(html, /name="twitter:url" content="https:\/\/eduardo\.paceli\.net\/"/);
+   assert.match(html, /name="twitter:image" content="https:\/\/eduardo\.paceli\.net\/eduardo-paceli\.jpg"/);
+   assert.match(await readFile(join(output,'sitemap.xml'),'utf8'), /<loc>https:\/\/eduardo\.paceli\.net\/<\/loc>/);
+   assert.match(await readFile(join(output,'robots.txt'),'utf8'), /Sitemap: https:\/\/eduardo\.paceli\.net\/sitemap\.xml/);
    server = createServer(async (req,res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const file = resolve(output, pathname.slice(base.length) || 'index.html');
@@ -43,7 +52,6 @@ for (const base of ['/', '/paceli-portfolio/']) {
     const assets = await page.evaluate(() => [
      ...[...document.images].map(img=>img.src),
      ...[...document.querySelectorAll('link[rel="icon"], link[rel="preload"][as="image"]')].map(link=>link.href),
-     document.querySelector('meta[property="og:image"]').content,
     ]);
     for (const asset of assets) {
      const url = new URL(asset, page.url());
