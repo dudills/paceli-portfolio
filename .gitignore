@@ -20,6 +20,7 @@
 /.github/workflows/*
 !/.github/workflows/site-checks.yml
 !/.github/workflows/pages.yml
+!/.github/workflows/deploy.yml
 
 # Artefatos e dados locais, inclusive dentro das pastas publicaveis.
 node_modules/

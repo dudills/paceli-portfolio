@@ -16,7 +16,7 @@ function Tool({ name }: { name: string }) {
  const meta = toolMeta[name];
  const lang = useContext(Language);
  return <span className="tool">
-  {meta?.icon ? <img src={`/icons/${meta.icon}.svg`} alt={name} width="16" height="16" loading="lazy" />
+  {meta?.icon ? <img src={`${import.meta.env.BASE_URL}icons/${meta.icon}.svg`} alt={name} width="16" height="16" loading="lazy" />
    : <span className="tool-symbol" style={{ color: meta?.color }} aria-hidden="true">{meta?.short || name.slice(0,2)}</span>}
   <span>{lang === 'en' ? meta?.en || name : name}</span>
  </span>;
@@ -84,7 +84,7 @@ export default function App() {
     </div>
     <div className="profile-intro">
      <div className="profile-identity">
-     <div className="portrait-wrap"><img className="portrait" src="/eduardo-paceli.jpg?v=2" alt="Eduardo Paceli" width="3072" height="4096" fetchPriority="high" /><span className="portrait-corner" aria-hidden="true"><Database size={19}/></span></div>
+     <div className="portrait-wrap"><img className="portrait" src={`${import.meta.env.BASE_URL}eduardo-paceli.jpg?v=2`} alt="Eduardo Paceli" width="3072" height="4096" fetchPriority="high" /><span className="portrait-corner" aria-hidden="true"><Database size={19}/></span></div>
      <h1>Eduardo <span>Paceli</span></h1>
      </div>
      <p className="profile-role">Analytics &amp; Data Strategy</p>
